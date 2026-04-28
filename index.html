@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мебельный магазин</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="overlay" id="orderOverlay">
+    <div class="order-modal">
+      <h2>Оформление заказа</h2>
+      <p id="modalOrderName"></p>
+      <p>Свяжитесь с нами по номеру: <strong id="orderPhone">+7 999 111-11-11</strong></p>
+      <a href="tel:+79991111111" class="call-btn" id="callBtn">Позвонить</a>
+      <div class="messenger-buttons">
+        <a class="tg" id="modalTgLink" target="_blank" rel="noopener">Telegram</a>
+        <a class="wa" id="modalWaLink" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <button class="modal-close" onclick="closeOrderModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <header>Нежная мебель для вашего дома</header>
+
+  <main class="container">
+    <input type="text" id="searchInput" placeholder="Поиск мебели..." oninput="searchCatalog()">
+    <div class="catalog" id="catalog"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

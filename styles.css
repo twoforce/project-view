@@ -1,0 +1,260 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #faf7f5;
+    color: #4a4a4a;
+}
+
+header {
+    background: #fff;
+    padding: 22px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #f0e4df;
+    background: #fff;
+    font-size: 16px;
+    margin-bottom: 24px;
+    outline: none;
+}
+
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+    transition: 0.5s ease;
+}
+
+.item {
+    background: #fff;
+    padding: 16px;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.03);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.photo-slider {
+    position: relative;
+    width: 100%;
+    background: #faf7f5;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.photo-slider img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    color: #8a5f55;
+    font-size: 28px;
+    line-height: 28px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider-btn:hover {
+    background: #fff;
+}
+
+.slider-prev {
+    left: 10px;
+}
+
+.slider-next {
+    right: 10px;
+}
+
+.photo-counter {
+    margin-top: 8px;
+    text-align: center;
+    color: #9a827c;
+    font-size: 14px;
+}
+
+.item h3 {
+    margin: 14px 0 8px;
+    font-size: 20px;
+}
+
+.description {
+    margin: 0 0 18px;
+    color: #7a6b66;
+    line-height: 1.45;
+}
+
+.order-btn {
+    margin-top: auto;
+    background: #f7eae4;
+    border: none;
+    padding: 13px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order-btn:hover,
+.modal-close:hover {
+    background: #eddad3;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 16px;
+}
+
+.order-modal {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    text-align: center;
+    z-index: 10000;
+}
+
+.call-btn {
+    display: inline-block;
+    margin: 10px 0;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: #ffe3e0;
+    color: #b33a2e;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.call-btn:hover {
+    background: #ffcec2;
+}
+
+.messenger-buttons a {
+    display: inline-block;
+    margin: 8px 5px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+    color: #fff;
+}
+
+.tg { background: #0088cc; }
+.tg:hover { background: #006699; }
+.wa { background: #25D366; }
+.wa:hover { background: #1eb851; }
+
+.modal-close {
+    display: inline-block;
+    margin-top: 15px;
+    background: #f7eae4;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.catalog-back {
+    transform: scale(0.94) translateY(-10px);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s forwards ease-out;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .catalog {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        font-size: 20px;
+        padding: 16px;
+    }
+
+    .photo-slider img {
+        height: 190px;
+    }
+
+    .order-modal {
+        padding: 20px;
+    }
+
+    .order-btn,
+    .call-btn,
+    .messenger-buttons a,
+    .modal-close {
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+}
